@@ -66,6 +66,14 @@ p{margin:0 0 1em;max-width:62ch}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero h1 .it{color:var(--couro)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hook{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:28px;padding:14px 18px;border-radius:18px;background:var(--paper);border:1px solid var(--line);text-decoration:none;max-width:520px;transition:border-color .2s}
+.hook:hover{border-color:var(--couro)}
+.hn{font-weight:900;font-stretch:118%;font-size:30px;letter-spacing:-.03em;line-height:1;color:var(--couro);white-space:nowrap}
+.ht{font-size:15px;font-weight:600;line-height:1.35}.ht small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:2px}
+.ha{width:40px;height:40px;border-radius:50%;background:var(--volt);color:#1b1a18;display:grid;place-items:center;font-size:18px;font-weight:800;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.ha{animation:none}}
+@media(max-width:520px){.hook{gap:10px;padding:12px 14px}.hn{font-size:24px}}
 .proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:var(--mute);padding:0;list-style:none}
 .proof li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--couro);margin-inline-end:8px;vertical-align:1px}
 .board{background:var(--asf);color:#efebe4;border-radius:28px;padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 60px -30px rgba(36,34,31,.55);position:relative}
@@ -229,7 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <a class="logo" href="#topo">Isabel Fidalgo <span>arquitetura</span></a>
     <nav class="links" aria-label="Seções">
-      <a href="#gestao">Gestão de obra</a><a href="#metodo">Método</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#portfolio">Portfólio</a><a href="#faq">Perguntas</a>
+      <a href="#gestao">Gestão de obra</a><a href="#metodo">Método</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a>
     </nav>
     <a class="btn b-volt js-wa" href="#contato">Conversar</a>
   </div>
@@ -247,6 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn b-volt js-wa" href="#contato"><svg width="20" height="20"><use href="#wa"/></svg>Conversar no WhatsApp</a>
         <a class="btn b-line" href="#calculadora">Quanto custa não ter gestão?</a>
       </div>
+      <a class="hook" href="#problema"><span class="hn">1 em 3</span><span class="ht">reformas termina acima do orçamento. <small>Fonte: Houzz &amp; Home 2020</small></span><span class="ha" aria-hidden="true">↓</span></a>
       <ul class="proof">
         <li>Relatório semanal com fotos</li><li>Cotações abertas, sem comissão escondida</li><li>Uma só pessoa responsável</li>
       </ul>
