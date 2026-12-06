@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isabelfidalgo.arq.br/sitemap.xml

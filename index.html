@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isabel Fidalgo Arquitetura</title>
+<meta name="description" content="Isabel Fidalgo, arquiteta no Rio de Janeiro. Projeto de arquitetura e interiores com apoio de IA e gestão de obras complexas: do projeto à entrega da chave, com uma só responsável.">
+<link rel="canonical" href="https://isabelfidalgo.arq.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Isabel Fidalgo · Arquitetura e gestão de obra no Rio">
+<meta property="og:description" content="Projeto bem pensado e obra que termina no prazo e no orçamento. Do projeto à chave, com uma só responsável.">
+<meta property="og:url" content="https://isabelfidalgo.arq.br/">
+<meta name="theme-color" content="#24221f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Isabel Fidalgo Arquitetura","url":"https://isabelfidalgo.arq.br/","description":"Projeto de arquitetura e interiores e gestão de obras complexas no Rio de Janeiro.","areaServed":{"@type":"City","name":"Rio de Janeiro"},"address":{"@type":"PostalAddress","addressLocality":"Rio de Janeiro","addressRegion":"RJ","addressCountry":"BR"},"founder":{"@type":"Person","name":"Isabel Marques Fidalgo","jobTitle":"Arquiteta"},"sameAs":["https://www.instagram.com/isabelmarquesfidalgo/"],"knowsAbout":["Arquiteta Rio de Janeiro","Projeto de interiores","Gestão de obra","Gerenciamento de reforma"]}
+</script>
+<style>
+/*
+VOICE: direto, leve, confiante. Uma atleta que treina, planeja e cruza a linha no tempo previsto.
+IDEA: o plano de prova. A obra tratada como uma prova longa: cronograma como quadro de parciais, chegada = entrega da chave.
+PICTURE: quadro de parciais da obra (cronograma tipo Gantt) com linha de chegada e número de peito.
+COLOUR and TYPE: concreto claro, cimento, couro e palha; asfalto escuro nas faixas fortes; verde-limão "volt" como cor de largada. Archivo larga e pesada nos títulos, Instrument Serif itálica nos destaques.
+LAYOUT: faixas largas de ponta a ponta, conteúdo até 1240px, cantos arredondados, muito ar. Celular primeiro.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#efece6,#1b1a18);--paper:light-dark(#fbfaf7,#24221f);--ink:light-dark(#22201d,#efebe4);--mute:light-dark(#6b655c,#a9a197);
+--cim:light-dark(#d9d4cb,#34312d);--couro:light-dark(#8a5a3b,#c48b62);--palha:light-dark(#e4d3ad,#5a4d33);
+--asf:#24221f;--asf2:#2f2c28;--volt:#d4f53c;--line:light-dark(#d6d0c5,#3a3632);--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+h1,h2,h3{font-weight:850;font-stretch:112%;line-height:1.04;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,64px)}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:21px;font-stretch:105%;letter-spacing:-.01em;line-height:1.2}
+.it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:0}
+p{margin:0 0 1em;max-width:62ch}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute)}
+.kick{display:inline-block;font-size:14px;font-weight:600;color:var(--couro);margin-bottom:14px}
+.cf{display:inline-block;font:700 11px/1 "Archivo",sans-serif;letter-spacing:.04em;background:#ffe3d6;color:#9a3412;border-radius:6px;padding:4px 6px;vertical-align:middle;margin-inline-start:4px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--couro);outline-offset:3px}
+.b-volt{background:var(--volt);color:#1b1a18}
+.b-line{border-color:currentColor;background:transparent;color:inherit}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);justify-content:space-between}
+.logo{font-weight:900;font-stretch:118%;font-size:19px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo span{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-stretch:100%;color:var(--couro)}
+.links{display:flex;gap:22px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:980px){.links{display:none}}
+/* hero */
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1 .it{color:var(--couro)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:var(--mute);padding:0;list-style:none}
+.proof li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--couro);margin-inline-end:8px;vertical-align:1px}
+.board{background:var(--asf);color:#efebe4;border-radius:28px;padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 60px -30px rgba(36,34,31,.55);position:relative}
+.board-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.board-h b{display:block;font-size:17px;font-stretch:110%}
+.board-h small{color:#a9a197;font-size:13px}
+.bib{background:#fbfaf7;color:#1b1a18;border-radius:10px;padding:6px 12px 8px;text-align:center;font-weight:900;font-stretch:120%;line-height:1;transform:rotate(3deg);flex:none;box-shadow:0 6px 0 -2px var(--volt)}
+.bib i{display:block;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.05em;color:#6b655c;margin-bottom:3px}
+.bib span{font-size:26px}
+.gantt{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:9px 12px;font-size:13px;align-items:center;position:relative}
+.gantt .lb{color:#cfc8bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:22px;background:var(--asf2);border-radius:7px}
+.bar{position:absolute;top:0;bottom:0;border-radius:7px;background:#8a5a3b}
+.bar.d{background:var(--volt)}.bar.p{background:#e4d3ad}
+.bar.plan{background:transparent;border:1.5px dashed #6b655c;top:-3px;bottom:-3px}
+.weeks{grid-column:2;display:flex;justify-content:space-between;color:#8d867c;font-size:11px}
+.today{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--volt)}
+.board-f{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:var(--asf2);border-radius:999px;padding:7px 12px;font-size:13px;color:#e6e0d6;white-space:nowrap}
+.chip b{color:var(--volt)}
+.flag{position:absolute;right:clamp(18px,2.4vw,28px);bottom:-18px;background:var(--volt);color:#1b1a18;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;transform:rotate(-2deg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.weeks span:nth-child(2),.weeks span:nth-child(4){display:none}.bib span{font-size:20px}.gantt{grid-template-columns:6.4em minmax(0,1fr)}.logo span{display:none}}
+/* problema */
+.dark{background:var(--asf);color:#efebe4}
+.dark .lead,.dark p{color:#bdb5aa}
+.dark .kick{color:var(--volt)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.stat{background:var(--asf2);border-radius:var(--r);padding:26px}
+.stat .n{font-size:clamp(54px,7vw,88px);font-weight:900;font-stretch:118%;line-height:.95;letter-spacing:-.03em;color:var(--volt)}
+.stat p{color:#d3ccc1;margin:.6em 0 .8em}
+.src{font-size:13px;color:#8d867c}.src a{color:#cfc8bd}
+@media(max-width:820px){.stats{grid-template-columns:1fr}}
+/* gestão */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.tasks li{background:var(--paper);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.tasks b{display:block;font-size:17px;margin-bottom:4px}
+.tasks li>span{font-size:15px;color:var(--mute)}
+@media(max-width:520px){.tasks{grid-template-columns:1fr}}
+.rep{margin-top:22px;background:var(--palha);border-radius:18px;padding:20px 22px;font-size:16px}
+.rep b{font-stretch:108%}
+/* calculadora */
+.calc{margin-top:clamp(40px,6vw,72px);background:var(--paper);border-radius:28px;border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);overflow:hidden}
+.calc-in{padding:clamp(22px,3vw,40px);border-inline-end:1px solid var(--line)}
+.calc-out{padding:clamp(22px,3vw,40px);background:color-mix(in srgb,var(--cim) 45%,var(--paper))}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.calc-in{border:0;border-bottom:1px solid var(--line)}}
+label{display:block;font-weight:700;font-size:15px;margin:18px 0 8px}
+.money{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding-inline-start:14px}
+.money span{font-weight:700;color:var(--mute)}
+.calc .money input[type=text]{border:0;min-height:0;border-radius:0;background:transparent;font:800 24px "Archivo",sans-serif;font-stretch:110%;padding:12px;width:100%;color:var(--ink)}
+.money input:focus{outline:none}.money:focus-within{border-color:var(--couro)}
+input[type=range]{width:100%;accent-color:var(--couro);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;font:600 15px "Archivo",sans-serif;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin-top:14px}
+.res{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.row .t{font-size:15px;font-weight:600}
+.row .v{font-weight:850;font-stretch:112%;font-size:22px;white-space:nowrap;text-align:right}
+.meter{grid-column:1/-1;height:14px;background:var(--bg);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.big{background:var(--asf);color:#efebe4;border-radius:20px;padding:22px;margin-top:6px}
+.big small{display:block;color:#bdb5aa;font-size:14px}
+.big .v{font-size:clamp(36px,5vw,56px);font-weight:900;font-stretch:118%;letter-spacing:-.03em;color:var(--volt);line-height:1.05;white-space:nowrap}
+.big p{color:#bdb5aa;font-size:14px;margin:.4em 0 0}
+/* método */
+.course{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;position:relative;padding:0;list-style:none}
+.course>li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.course .km{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;font-stretch:115%;margin-bottom:16px;font-size:15px}
+.course>li:last-child .km{background:var(--volt);color:#1b1a18}
+.course small{display:block;color:var(--couro);font-weight:700;font-size:13px;margin-bottom:6px}
+.course p{font-size:15px;color:var(--mute);margin:0}
+.course ul{margin:12px 0 0;padding-inline-start:18px;font-size:14px;color:var(--mute)}
+@media(max-width:980px){.course{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.course{grid-template-columns:1fr}}
+/* projetos */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:36px 0}
+.type{border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.type .ph{aspect-ratio:4/3}
+.type div.tx{padding:20px}
+.type p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:820px){.types{grid-template-columns:1fr}}
+.deliv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-bottom:48px}
+.deliv ol{margin:0;padding-inline-start:22px}.deliv li{margin-bottom:10px}
+.deliv li b{font-stretch:106%}
+.ai{align-self:start;background:var(--palha);border-radius:var(--r);padding:26px}
+.ai p{margin:0}
+@media(max-width:820px){.deliv{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column}
+.plan ul{margin:14px 0 22px;padding-inline-start:20px;font-size:15px;color:var(--mute);flex:1}
+.plan li{margin-bottom:6px}
+.plan .for{font-size:15px;color:var(--mute);margin:0}
+.plan.rec{background:var(--asf);color:#efebe4;border:0;transform:translateY(-10px);box-shadow:0 30px 60px -30px rgba(36,34,31,.6)}
+.plan.rec ul,.plan.rec .for{color:#cfc8bd}
+.tag{align-self:flex-start;background:var(--volt);color:#1b1a18;font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.plan.rec{transform:none;order:-1}}
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:28px;overflow:hidden;position:relative}
+.races{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.races span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+@media(max-width:820px){.about{grid-template-columns:1fr}.portrait{max-width:420px}}
+/* portfólio */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:30px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78vw,380px);margin:0;scroll-snap-align:start}
+.gal .ph{aspect-ratio:4/5;border-radius:var(--r)}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.gal figcaption b{color:var(--ink);display:block;font-size:16px}
+.galnav{display:flex;gap:10px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.ph{position:relative;background:var(--cim);display:flex;align-items:flex-end;padding:14px;overflow:hidden}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph em{position:relative;font-style:normal;font-size:12px;font-weight:700;background:var(--paper);border-radius:8px;padding:5px 8px;color:var(--mute)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+/* faq */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;font-weight:750;font-size:clamp(18px,1.8vw,21px);font-stretch:106%;padding:16px 40px 16px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute)}
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.ways{display:grid;gap:12px;margin-top:26px}
+.way{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--asf2);border-radius:18px;padding:18px 20px;text-decoration:none;color:#efebe4}
+.way small{display:block;color:#a9a197;font-size:13px}
+.way b{font-size:18px}
+form{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,36px)}
+form label:first-child{margin-top:0}
+input[type=text],input[type=tel],select,textarea{width:100%;font:16px "Archivo",sans-serif;padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:50px}
+textarea{min-height:110px;resize:vertical}
+form .btn{margin-top:22px;width:100%;justify-content:center}
+.ok{display:none;margin-top:14px;font-size:15px}
+.ok a{font-weight:700}
+footer{background:var(--asf);color:#a9a197;font-size:14px;padding:30px max(5vw,18px);border-top:1px solid #3a3632}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--volt);color:#1b1a18;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.meter i,summary::after{transition:none}.rise{animation:none!important}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" stroke-opacity=".12"/></pattern>
+    <symbol id="plan" viewBox="0 0 400 300"><rect width="400" height="300" fill="url(#grid)"/><g fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="5"><path d="M40 40h320v220H40z"/><path d="M40 150h130M230 40v110h130M170 150v110M230 210h130"/></g><g fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"><path d="M170 150a40 40 0 0 1 40-40M230 210a30 30 0 0 0 30 30"/><rect x="260" y="70" width="70" height="44" rx="6"/><circle cx="105" cy="205" r="26"/></g></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo">Isabel Fidalgo <span>arquitetura</span></a>
+    <nav class="links" aria-label="Seções">
+      <a href="#gestao">Gestão de obra</a><a href="#metodo">Método</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#portfolio">Portfólio</a><a href="#faq">Perguntas</a>
+    </nav>
+    <a class="btn b-volt js-wa" href="#contato">Conversar</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="kick">Arquitetura, interiores e gestão de obra no Rio de Janeiro</span>
+      <h1>Projeto bem pensado. Obra que cruza a linha <span class="it">no prazo e no orçamento.</span></h1>
+      <p class="lead">Do projeto à entrega da chave, com uma só responsável. Eu desenho a sua casa e depois fico na obra, do seu lado, até o último rodapé.</p>
+      <div class="cta">
+        <a class="btn b-volt js-wa" href="#contato"><svg width="20" height="20"><use href="#wa"/></svg>Conversar no WhatsApp</a>
+        <a class="btn b-line" href="#calculadora">Quanto custa não ter gestão?</a>
+      </div>
+      <ul class="proof">
+        <li>Relatório semanal com fotos</li><li>Cotações abertas, sem comissão escondida</li><li>Uma só pessoa responsável</li>
+      </ul>
+    </div>
+
+    <figure class="board" aria-label="Exemplo de cronograma de obra acompanhado semana a semana">
+      <div class="board-h">
+        <div><b>Plano de prova · Apartamento</b><small>Reforma completa, 120 m² · semana 9 de 16 · exemplo ilustrativo</small></div>
+        <div class="bib"><i>OBRA</i><span>70.3</span></div>
+      </div>
+      <div class="gantt" id="gantt"></div>
+      <div class="board-f">
+        <span class="chip">Prazo <b>em dia</b></span><span class="chip">Orçamento <b>−2,1%</b></span><span class="chip">Pendências <b>3</b></span>
+      </div>
+      <span class="flag">Chegada: entrega da chave</span>
+    </figure>
+  </div>
+</section>
+
+<section class="band dark" id="problema">
+  <div class="wrap">
+    <span class="kick">O problema</span>
+    <h2>Obra sem ninguém no comando costuma sair mais cara. <span class="it">E não é pouco.</span></h2>
+    <p class="lead">O arquiteto desenha, a empreiteira executa e o dono vira mestre de obras nas horas vagas. O resultado aparece no extrato.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">1 em 3</div><p>reformas residenciais termina acima do orçamento. Os motivos: preço acima do previsto, surpresas na obra e troca por materiais mais caros.</p><div class="src">Fonte: <a href="https://www.houzz.com/magazine/why-remodels-go-over-budget-and-how-to-keep-yours-in-line-stsetivw-vs~137254353" rel="noopener">Houzz &amp; Home 2020</a>, EUA</div></div>
+      <div class="stat"><div class="n">~8%</div><p>dos materiais se perdem, em média, nos canteiros brasileiros. Em algumas obras a argamassa chega a 50% de perda.</p><div class="src">Fonte: estudo nacional da Poli-USP, citado pela <a href="https://sienge.com.br/blog/quais-os-impactos-do-desperdicio-de-materiais-na-construcao-civil/" rel="noopener">Sienge</a></div></div>
+      <div class="stat"><div class="n">29%</div><p>das reformas começam sem nenhum orçamento definido. Sem número de partida, não existe como saber se estourou.</p><div class="src">Fonte: <a href="https://www.houzz.com/magazine/why-remodels-go-over-budget-and-how-to-keep-yours-in-line-stsetivw-vs~137254353" rel="noopener">Houzz &amp; Home 2020</a>, EUA</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gestao">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kick">Gestão de obra</span>
+        <h2>Eu trabalho para você <span class="it">dentro da obra.</span></h2>
+        <p class="lead">Não sou da construtora, nem do fornecedor. Sou a sua representante no canteiro: cobro prazo, confiro medida, negocio preço e aviso antes que o problema vire boleto.</p>
+        <p>Em Portugal, onde me formei, quem projeta acompanha a obra. É assim que o projeto chega inteiro ao fim. <span class="cf">CONFIRMAR</span></p>
+        <div class="rep"><b>Toda sexta, no seu WhatsApp:</b> o que avançou, fotos, o que vem na próxima semana, quanto já foi gasto e o que precisa da sua decisão. Você acompanha a obra em 5 minutos, de onde estiver.</div>
+      </div>
+      <ul class="tasks">
+        <li><b>Cronograma</b><span>Plano semana a semana, com caminho crítico e datas de compra amarradas.</span></li>
+        <li><b>Cotações</b><span>Três propostas comparadas por item, com escopo igual. Você escolhe com números na mão.</span></li>
+        <li><b>Fornecedores</b><span>Contratos, prazos de entrega, conferência do que chega e do que é instalado.</span></li>
+        <li><b>Visitas</b><span>Presença regular na obra para checar execução contra projeto. <span class="cf">CONFIRMAR frequência</span></span></li>
+        <li><b>Relatórios</b><span>Semanais, com fotos, pendências e decisões em aberto.</span></li>
+        <li><b>Custos</b><span>Planilha de previsto contra realizado, atualizada a cada medição.</span></li>
+      </ul>
+    </div>
+
+    <div class="calc" id="calculadora">
+      <div class="calc-in">
+        <h3>Calculadora: gestão custa ou economiza?</h3>
+        <p style="color:var(--mute);font-size:15px">Coloque o valor previsto da sua obra, sem móveis soltos.</p>
+        <label for="val">Valor da obra</label>
+        <div class="money"><span>R$</span><input id="val" type="text" inputmode="numeric" value="600.000" autocomplete="off"></div>
+        <input id="rng" type="range" min="100000" max="3000000" step="10000" value="600000" aria-label="Ajustar valor da obra">
+        <label id="lc">Complexidade</label>
+        <div class="seg" role="group" aria-labelledby="lc">
+          <button type="button" data-k="0" aria-pressed="false">Interiores</button>
+          <button type="button" data-k="1" aria-pressed="true">Reforma completa</button>
+          <button type="button" data-k="2" aria-pressed="false">Casa / obra complexa</button>
+        </div>
+        <p class="hint">Hipóteses da simulação: estouro típico de 8%, 10% ou 15% conforme a complexidade; materiais como metade do valor da obra, com ~8% de perda; honorário de gestão de 4%; a gestão evita metade do estouro e reduz a perda de material para 3%. Os números reais virão das obras da Isabel. <span class="cf">CONFIRMAR</span></p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="res">
+          <div class="row"><span class="t">Risco de estouro sem gestão</span><span class="v" id="o1"></span><div class="meter"><i id="m1" style="background:var(--couro)"></i></div></div>
+          <div class="row"><span class="t">Material perdido sem controle</span><span class="v" id="o2"></span><div class="meter"><i id="m2" style="background:var(--palha)"></i></div></div>
+          <div class="row"><span class="t">Honorário da gestão</span><span class="v" id="o3"></span><div class="meter"><i id="m3" style="background:var(--ink)"></i></div></div>
+          <div class="big"><small>Economia estimada, já descontado o honorário</small><div class="v" id="o4"></div><p id="o5"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="metodo" style="background:var(--cim)">
+  <div class="wrap">
+    <span class="kick">Método</span>
+    <h2>Toda obra é uma prova longa. <span class="it">Ganha quem chega preparado.</span></h2>
+    <p class="lead">Quatro etapas, cada uma com entregas claras. Você sabe sempre em que quilômetro estamos.</p>
+    <ol class="course">
+      <li><span class="km">01</span><small>Preparo</small><h3>Plano antes do primeiro tijolo</h3><p>Levantamento, programa de necessidades, orçamento-meta e projeto aprovado.</p><ul><li>Orçamento-meta por etapa</li><li>Projeto executivo completo</li></ul></li>
+      <li><span class="km">02</span><small>Largada</small><h3>Equipe certa, preço certo</h3><p>Cotações comparadas, contratos fechados, cronograma e compras programadas.</p><ul><li>Mapa de cotações</li><li>Cronograma assinado</li></ul></li>
+      <li><span class="km">03</span><small>Ritmo</small><h3>Constância, semana após semana</h3><p>Visitas, medições, controle de qualidade e relatório toda sexta.</p><ul><li>Relatório semanal com fotos</li><li>Previsto x realizado</li></ul></li>
+      <li><span class="km">04</span><small>Chegada</small><h3>Chave na mão, sem pendência</h3><p>Vistoria final, lista de ajustes resolvida, manual da casa e garantias organizadas.</p><ul><li>Checklist de entrega</li><li>Manual do imóvel</li></ul></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="projetos">
+  <div class="wrap">
+    <span class="kick">Projetos</span>
+    <h2>Projeto que já nasce <span class="it">pensando na obra.</span></h2>
+    <p class="lead">Quem vai gerir a execução desenha diferente: detalha o que costuma dar problema, especifica o que existe no mercado e evita a surpresa no canteiro. E com apoio de inteligência artificial, você vê o resultado antes de quebrar a primeira parede.</p>
+
+    <div class="types">
+      <div class="type"><div class="ph"><svg><use href="#plan"/></svg><em>Foto: apartamento reformado</em></div><div class="tx"><h3>Reforma de apartamento</h3><p>Planta repensada, instalações novas, cozinha e banheiros. O pedido mais comum no Rio.</p></div></div>
+      <div class="type"><div class="ph" style="background:var(--palha)"><svg><use href="#plan"/></svg><em>Foto: casa</em></div><div class="tx"><h3>Casa</h3><p>Construção nova ou reforma ampla, com coordenação de projetos complementares.</p></div></div>
+      <div class="type"><div class="ph" style="background:color-mix(in srgb,var(--couro) 35%,var(--cim))"><svg><use href="#plan"/></svg><em>Foto: interiores</em></div><div class="tx"><h3>Interiores</h3><p>Marcenaria, iluminação, revestimentos e mobiliário, sem obra pesada.</p></div></div>
+    </div>
+
+    <div class="deliv">
+      <div>
+        <h3>Etapas e entregáveis</h3>
+        <ol>
+          <li><b>Estudo preliminar:</b> layout, conceito e primeiras imagens.</li>
+          <li><b>Visualização com IA:</b> variações de acabamentos e luz em horas, não semanas.</li>
+          <li><b>Anteprojeto:</b> plantas, cortes e estimativa de custo.</li>
+          <li><b>Projeto executivo:</b> detalhamento, marcenaria, elétrica e hidráulica, paginação de pisos.</li>
+          <li><b>Caderno de especificações:</b> cada material, com marca, código e fornecedor.</li>
+        </ol>
+      </div>
+      <div class="ai">
+        <h3>Onde entra a IA</h3>
+        <p>A IA acelera as imagens e as alternativas. As decisões continuam sendo de arquiteta: o que cabe no orçamento, o que funciona no dia a dia e o que a obra consegue executar. Resultado: menos rodadas de revisão e mais tempo para o que importa. <span class="cf">CONFIRMAR ferramentas</span></p>
+      </div>
+    </div>
+
+    <div class="plans">
+      <div class="plan"><h3>Só projeto</h3><p class="for">Para quem já tem quem toque a obra.</p><ul><li>Projeto completo e executivo</li><li>Visualização com IA</li><li>Caderno de especificações</li><li>Visitas pontuais de obra <span class="cf">CONFIRMAR</span></li></ul><a class="btn b-line js-wa" href="#contato" data-msg="Olá Isabel! Quero conversar sobre um projeto.">Pedir proposta</a></div>
+      <div class="plan rec"><span class="tag">Recomendado</span><h3>Projeto + Gestão</h3><p class="for">Uma só responsável, do primeiro traço à chave.</p><ul><li>Tudo do projeto, já pensado para a obra</li><li>Cotações e contratação da equipe</li><li>Cronograma e controle de custos</li><li>Relatório semanal com fotos</li><li>Entrega com checklist e manual</li><li>Condição especial no pacote <span class="cf">CONFIRMAR</span></li></ul><a class="btn b-volt js-wa" href="#contato" data-msg="Olá Isabel! Quero conversar sobre Projeto + Gestão.">Quero o pacote</a></div>
+      <div class="plan"><h3>Só gestão</h3><p class="for">Para quem já tem projeto e quer obra sob controle.</p><ul><li>Revisão do projeto para execução</li><li>Cotações e contratos</li><li>Visitas e relatórios semanais</li><li>Previsto x realizado</li></ul><a class="btn b-line js-wa" href="#contato" data-msg="Olá Isabel! Quero conversar sobre gestão da minha obra.">Pedir proposta</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre" style="background:var(--paper)">
+  <div class="wrap about">
+    <div class="portrait ph" style="background:var(--palha)"><svg><use href="#plan"/></svg><em>Foto da Isabel no canteiro</em></div>
+    <div>
+      <span class="kick">Sobre</span>
+      <h2>Arquiteta, triatleta <span class="it">e teimosa com prazo.</span></h2>
+      <p class="lead">Sou portuguesa e escolhi o Rio para viver e construir. Há anos gerencio obras complexas de alto padrão na cidade. <span class="cf">CONFIRMAR anos e formação</span></p>
+      <p>Fora da obra, eu treino. Triatlo e maratona ensinam o que nenhuma faculdade ensina: plano, constância e honestidade com os números. Não existe atalho para a linha de chegada, e é exatamente isso que eu levo para a sua casa.</p>
+      <div class="races"><span>Ironman 70.3</span><span>Maratona de Nova York</span><span>Maratona de Chicago</span><span>Maratona de Amsterdã</span></div>
+      <p>Disciplina e integridade: você sabe o que está pagando, por que está pagando e quando a obra acaba.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="portfolio">
+  <div class="wrap">
+    <div class="head-row">
+      <div><span class="kick">Portfólio</span><h2 style="margin:0">Obras e projetos</h2></div>
+      <div class="galnav"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Próximo">→</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galeria de projetos"></div>
+    <p class="hint">Fotos provisórias. Para cada obra, vale mostrar prazo e orçamento previstos contra os reais. <span class="cf">CONFIRMAR fotos e números</span></p>
+  </div>
+</section>
+
+<section class="band" id="faq" style="background:var(--cim)">
+  <div class="wrap"><div class="faq">
+    <span class="kick">Perguntas frequentes</span>
+    <h2>Perguntas que todo mundo faz <span class="it">(e deveria fazer).</span></h2>
+    <div id="faqs"></div>
+  </div></div>
+</section>
+
+<section class="band dark" id="contato">
+  <div class="wrap contact">
+    <div>
+      <span class="kick">Contato</span>
+      <h2>Vamos montar o plano <span class="it">da sua obra?</span></h2>
+      <p class="lead">Conte o que você quer fazer. Na primeira conversa eu já digo se faz sentido, quanto tempo leva e qual a ordem de grandeza do investimento.</p>
+      <div class="ways">
+        <a class="way js-wa" href="#contato"><span><small>WhatsApp</small><b id="wanum">+55 21 9 0000-0000</b> <span class="cf">CONFIRMAR</span></span><svg width="26" height="26"><use href="#wa"/></svg></a>
+        <a class="way" href="https://www.instagram.com/isabelmarquesfidalgo/" rel="noopener"><span><small>Instagram</small><b>@isabelmarquesfidalgo</b></span><span aria-hidden="true">↗</span></a>
+        <div class="way"><span><small>E-mail</small><b>contato@isabelfidalgo.arq.br</b> <span class="cf">CONFIRMAR</span></span></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label for="f-nome">Seu nome</label><input id="f-nome" type="text" autocomplete="name" required>
+      <label for="f-tel">WhatsApp</label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel">
+      <label for="f-tipo">O que você precisa?</label>
+      <select id="f-tipo"><option>Projeto + Gestão</option><option>Só projeto</option><option>Só gestão de obra</option><option>Ainda não sei</option></select>
+      <label for="f-bairro">Bairro do imóvel</label><input id="f-bairro" type="text" placeholder="Ex.: Botafogo">
+      <label for="f-msg">Conte um pouco da obra</label><textarea id="f-msg" placeholder="Tamanho, o que quer mudar, quando quer começar"></textarea>
+      <button class="btn b-volt" type="submit">Enviar pelo WhatsApp</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Isabel Marques Fidalgo · Arquiteta · CAU <span class="cf">CONFIRMAR nº</span></span><span>Rio de Janeiro · isabelfidalgo.arq.br</span></div>
+</footer>
+
+<a class="wa-float js-wa" href="#contato" aria-label="Conversar no WhatsApp"><svg width="28" height="28"><use href="#wa"/></svg></a>
+
+<script>
+{
+  const WA = '5521900000000'; // CONFIRMAR: número do WhatsApp da Isabel
+  const waUrl = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m || 'Olá Isabel! Vi seu site e quero conversar sobre a minha obra.');
+  document.querySelectorAll('.js-wa').forEach(a => { a.href = waUrl(a.dataset.msg); a.rel = 'noopener'; a.target = '_blank'; });
+
+  // cronograma do hero
+  const W = 16, today = 9;
+  const rows = [['Demolição',0,2,'d'],['Instalações',1,5,'d'],['Alvenaria',2,3,'d'],['Revestimentos',5,4,'d'],['Marcenaria',4,9,''],['Pintura',11,3,'p'],['Entrega',14,2,'p']];
+  const g = document.getElementById('gantt');
+  g.innerHTML = rows.map(([n,s,d,c],i) => {
+    const done = s + d <= today;
+    const cls = done ? 'd' : (s < today ? '' : 'p');
+    return `<span class="lb">${n}</span><div class="track"><i class="bar ${cls}" style="left:${s/W*100}%;width:${d/W*100}%;animation-delay:${i*.08}s"></i>${i===0?`<i class="today" style="left:${today/W*100}%"></i>`:''}</div>`;
+  }).join('') + '<div class="weeks"><span>sem 1</span><span>sem 5</span><span>sem 9 · hoje</span><span>sem 13</span><span>sem 16</span></div>';
+  // linha "hoje" atravessa todas as linhas
+  const t = g.querySelector('.today');
+  if (t) { t.style.height = (g.offsetHeight - 10) + 'px'; t.style.bottom = 'auto'; }
+
+  // calculadora
+  const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  const val = document.getElementById('val'), rng = document.getElementById('rng');
+  const over = [.08,.10,.15]; let k = 1;
+  const calc = () => {
+    const v = Math.max(0, Number(val.value.replace(/\D/g,'')) || 0);
+    const o = v * over[k], perda = v * .5 * .08, fee = v * .04;
+    const saved = o * .5 + v * .5 * (.08 - .03);
+    const net = saved - fee;
+    const max = Math.max(o, perda, fee, 1);
+    document.getElementById('o1').textContent = brl(o);
+    document.getElementById('o2').textContent = brl(perda);
+    document.getElementById('o3').textContent = brl(fee);
+    document.getElementById('m1').style.width = o/max*100 + '%';
+    document.getElementById('m2').style.width = perda/max*100 + '%';
+    document.getElementById('m3').style.width = fee/max*100 + '%';
+    document.getElementById('o4').textContent = (net >= 0 ? '' : '− ') + brl(Math.abs(net));
+    document.getElementById('o5').textContent = net >= 0
+      ? `A gestão evita cerca de ${brl(saved)} em perdas e custa ${brl(fee)}. Ela se paga e sobra.`
+      : `Nesta faixa a gestão custa um pouco mais do que evita em dinheiro, e o ganho está no prazo e na sua tranquilidade.`;
+  };
+  val.addEventListener('input', () => {
+    const n = Number(val.value.replace(/\D/g,'')) || 0;
+    val.value = n ? n.toLocaleString('pt-BR') : '';
+    rng.value = Math.min(Math.max(n, 100000), 3000000);
+    calc();
+  });
+  rng.addEventListener('input', () => { val.value = Number(rng.value).toLocaleString('pt-BR'); calc(); });
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    k = Number(b.dataset.k);
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    calc();
+  }));
+  calc();
+
+  // portfólio
+  const works = [['Reforma de apartamento','Bairro, área e prazo'],['Projeto + gestão','Previsto x real: prazo e orçamento'],['Gestão de obra','Bairro, área e prazo'],['Interiores','Bairro e área'],['Bastidores do canteiro','A arte do processo']];
+  const tints = ['var(--cim)','var(--palha)','color-mix(in srgb,var(--couro) 35%,var(--cim))'];
+  const gal = document.getElementById('gal');
+  gal.innerHTML = works.map(([a,b],i) => `<figure><div class="ph" style="background:${tints[i%3]}"><svg><use href="#plan"/></svg><em>Foto provisória</em></div><figcaption><b>${a}</b>${b} <span class="cf">CONFIRMAR</span></figcaption></figure>`).join('');
+  const step = d => gal.scrollBy({left: d * (gal.querySelector('figure').offsetWidth + 16), behavior: 'smooth'});
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  // perguntas
+  const faqs = [
+    ['Por que pagar gestão se já tenho arquiteto?','Porque desenhar e executar são trabalhos diferentes. O projeto diz o que fazer; a gestão garante que seja feito do jeito certo, no prazo e pelo preço combinado. Sem gestão, quem coordena empreiteiro, fornecedor e compras é você, nas horas vagas. Uma em cada três reformas estoura o orçamento, e o honorário de gestão costuma ser menor que esse estouro.'],
+    ['Posso contratar só o projeto?','Pode. Também faço só a gestão, para quem já tem projeto. Mas o pacote Projeto + Gestão é o que eu recomendo: quem desenha e acompanha a obra resolve na hora o que, separado, vira discussão.'],
+    ['Quanto custa?','Depende do tamanho e da complexidade. Como referência de mercado, gestão de obra fica em torno de 3 a 4% do valor da obra. Na primeira conversa eu passo uma estimativa, e a proposta vem com escopo, entregas e forma de pagamento claros. CONFIRMAR modelo de cobrança'],
+    ['Você recebe comissão de fornecedores?','Não. Eu trabalho para você. Todas as cotações são abertas e você vê o preço de cada item. CONFIRMAR'],
+    ['Preciso estar na obra?','Não. Você recebe o relatório toda sexta e só é chamado para decisões que são suas. A maioria dos meus clientes trabalha fora o dia inteiro.'],
+    ['Atende fora do Rio?','O foco é a cidade do Rio de Janeiro. Para projetos de interiores, dá para conversar sobre outros lugares. CONFIRMAR'],
+  ];
+  document.getElementById('faqs').innerHTML = faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a.replace(/CONFIRMAR(.*)$/, '<span class="cf">CONFIRMAR$1</span>')}</p></details>`).join('');
+
+  // formulário: monta a mensagem e abre o WhatsApp
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const ok = document.getElementById('ok');
+    if (!v('f-nome')) { ok.style.display = 'block'; ok.textContent = 'Escreva seu nome para eu saber com quem falo.'; document.getElementById('f-nome').focus(); return; }
+    const msg = `Olá Isabel! Sou ${v('f-nome')}.\nPreciso de: ${v('f-tipo')}\nBairro: ${v('f-bairro') || '-'}\nWhatsApp: ${v('f-tel') || '-'}\n${v('f-msg')}`;
+    ok.style.display = 'block';
+    ok.innerHTML = '';
+    const a = document.createElement('a'); a.href = waUrl(msg); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abrir o WhatsApp com a mensagem pronta →';
+    ok.append('Tudo certo. ', a);
+    a.click();
+  });
+}
+</script>
+</body>
+</html>
