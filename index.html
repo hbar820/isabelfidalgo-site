@@ -138,6 +138,13 @@ input[type=range]{width:100%;accent-color:var(--couro);height:32px}
 .row .v{font-weight:850;font-stretch:112%;font-size:22px;white-space:nowrap;text-align:right}
 .meter{grid-column:1/-1;height:14px;background:var(--bg);border-radius:99px;overflow:hidden}
 .meter i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.row.sm .t{font-size:14px;font-weight:500}.row.sm .v{font-size:17px}.row.sm .meter{height:8px}
+.res{gap:12px}
+.vs{display:grid;gap:14px;margin:22px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.prem{margin-top:22px;font-size:13.5px;color:var(--mute)}
+.prem summary{font-size:15px;font-weight:700;color:var(--ink);padding:8px 30px 8px 0;min-height:0}
+.prem summary::after{top:2px;font-size:22px}
+.prem ul{margin:6px 0 10px;padding-inline-start:18px}.prem li{margin-bottom:6px}.prem p{font-size:13px;margin:0}
 .big{background:var(--asf);color:#efebe4;border-radius:20px;padding:22px;margin-top:6px}
 .big small{display:block;color:#bdb5aa;font-size:14px}
 .big .v{font-size:clamp(36px,5vw,56px);font-weight:900;font-stretch:118%;letter-spacing:-.03em;color:var(--volt);line-height:1.05;white-space:nowrap}
@@ -322,15 +329,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <button type="button" data-k="1" aria-pressed="true">Reforma completa</button>
           <button type="button" data-k="2" aria-pressed="false">Casa / obra complexa</button>
         </div>
-        <p class="hint">Hipóteses da simulação: estouro típico de 8%, 10% ou 15% conforme a complexidade; materiais como metade do valor da obra, com ~8% de perda; honorário de gestão de 4%; a gestão evita metade do estouro e reduz a perda de material para 3%. Os números reais virão das obras da Isabel. <span class="cf">CONFIRMAR</span></p>
+        <label for="alu">Aluguel ou custo mensal enquanto a obra não termina</label>
+        <div class="money"><span>R$</span><input id="alu" type="text" inputmode="numeric" value="8.000" autocomplete="off"></div>
+        <details class="prem" open><summary>Premissas da simulação</summary>
+          <ul>
+            <li><b>Honorário de gestão:</b> 10% do valor da obra.</li>
+            <li><b>Cotações:</b> comparar propostas com escopo igual rende ~5% de desconto em ~80% da obra contratada. Hipótese de mercado.</li>
+            <li><b>Estouro:</b> 1 em cada 3 reformas estoura (<a href="https://www.houzz.com/magazine/why-remodels-go-over-budget-and-how-to-keep-yours-in-line-stsetivw-vs~137254353" rel="noopener">Houzz</a>). Supomos estouro de 8%, 10% ou 15% e que a gestão evita metade.</li>
+            <li><b>Material:</b> perda média de ~8% (<a href="https://sienge.com.br/blog/quais-os-impactos-do-desperdicio-de-materiais-na-construcao-civil/" rel="noopener">Poli-USP</a>), caindo para 3% com controle. Material = metade da obra.</li>
+            <li><b>Retrabalho:</b> ~2% da obra, metade evitada. Estudos variam muito e o retrabalho costuma ser subnotificado (<a href="https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/01/22/how-much-does-field-rework-in-construction-actually-cost" rel="noopener">ASCE</a>).</li>
+            <li><b>Atraso:</b> obras atrasam ~20% do prazo (<a href="https://www.mckinsey.com/capabilities/operations/our-insights/imagining-constructions-digital-future" rel="noopener">McKinsey</a>, grandes obras). Prazos de 3, 6 ou 10 meses; a gestão evita metade do atraso.</li>
+          </ul>
+          <p>Estimativa ilustrativa. Os números reais virão das obras da Isabel.</p>
+        </details>
       </div>
       <div class="calc-out" aria-live="polite">
-        <div class="res">
-          <div class="row"><span class="t">Risco de estouro sem gestão</span><span class="v" id="o1"></span><div class="meter"><i id="m1" style="background:var(--couro)"></i></div></div>
-          <div class="row"><span class="t">Material perdido sem controle</span><span class="v" id="o2"></span><div class="meter"><i id="m2" style="background:var(--palha)"></i></div></div>
-          <div class="row"><span class="t">Honorário da gestão</span><span class="v" id="o3"></span><div class="meter"><i id="m3" style="background:var(--ink)"></i></div></div>
-          <div class="big"><small>Economia estimada, já descontado o honorário</small><div class="v" id="o4"></div><p id="o5"></p></div>
+        <h3 style="font-size:17px;margin-bottom:14px">O que a gestão evita</h3>
+        <div class="res" id="rows"></div>
+        <div class="vs">
+          <div class="row"><span class="t">Total evitado</span><span class="v" id="tot"></span><div class="meter"><i id="mt" style="background:var(--couro)"></i></div></div>
+          <div class="row"><span class="t">Honorário da gestão (10%)</span><span class="v" id="fee"></span><div class="meter"><i id="mf" style="background:var(--ink)"></i></div></div>
         </div>
+        <div class="big"><small>Saldo para você, já descontado o honorário</small><div class="v" id="net"></div><p id="msg"></p></div>
       </div>
     </div>
   </div>
@@ -474,31 +494,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   // calculadora
   const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
-  const val = document.getElementById('val'), rng = document.getElementById('rng');
-  const over = [.08,.10,.15]; let k = 1;
+  const num = el => Math.max(0, Number(el.value.replace(/\D/g,'')) || 0);
+  const val = document.getElementById('val'), rng = document.getElementById('rng'), alu = document.getElementById('alu');
+  const FEE = .10, over = [.08,.10,.15], months = [3,6,10]; let k = 1;
   const calc = () => {
-    const v = Math.max(0, Number(val.value.replace(/\D/g,'')) || 0);
-    const o = v * over[k], perda = v * .5 * .08, fee = v * .04;
-    const saved = o * .5 + v * .5 * (.08 - .03);
-    const net = saved - fee;
-    const max = Math.max(o, perda, fee, 1);
-    document.getElementById('o1').textContent = brl(o);
-    document.getElementById('o2').textContent = brl(perda);
-    document.getElementById('o3').textContent = brl(fee);
-    document.getElementById('m1').style.width = o/max*100 + '%';
-    document.getElementById('m2').style.width = perda/max*100 + '%';
-    document.getElementById('m3').style.width = fee/max*100 + '%';
-    document.getElementById('o4').textContent = (net >= 0 ? '' : '− ') + brl(Math.abs(net));
-    document.getElementById('o5').textContent = net >= 0
-      ? `A gestão evita cerca de ${brl(saved)} em perdas e custa ${brl(fee)}. Ela se paga e sobra.`
-      : `Nesta faixa a gestão custa um pouco mais do que evita em dinheiro, e o ganho está no prazo e na sua tranquilidade.`;
+    const v = num(val), r = num(alu);
+    const delay = months[k] * .2 * .5;
+    const items = [
+      ['Desconto nas cotações', v * .8 * .05],
+      ['Estouro de orçamento evitado', v * over[k] * .5],
+      ['Material que deixa de ser perdido', v * .5 * (.08 - .03)],
+      ['Retrabalho evitado', v * .02 * .5],
+      [`Atraso evitado (${delay.toLocaleString('pt-BR',{maximumFractionDigits:1})} mês)`, delay * r],
+    ];
+    const tot = items.reduce((a, x) => a + x[1], 0), fee = v * FEE, net = tot - fee;
+    const max = Math.max(tot, fee, 1), imax = Math.max(...items.map(x => x[1]), 1);
+    document.getElementById('rows').innerHTML = items.map(([t, x]) => `<div class="row sm"><span class="t">${t}</span><span class="v">${brl(x)}</span><div class="meter"><i style="width:${x/imax*100}%;background:var(--palha)"></i></div></div>`).join('');
+    document.getElementById('tot').textContent = brl(tot);
+    document.getElementById('fee').textContent = brl(fee);
+    document.getElementById('mt').style.width = tot/max*100 + '%';
+    document.getElementById('mf').style.width = fee/max*100 + '%';
+    document.getElementById('net').textContent = (net >= 0 ? '+ ' : '− ') + brl(Math.abs(net));
+    document.getElementById('msg').textContent = net >= 0
+      ? `A gestão evita cerca de ${brl(tot)} e custa ${brl(fee)}. Ela se paga, sobra dinheiro e a obra termina antes.`
+      : `Nesta simulação a gestão custa um pouco mais do que evita em dinheiro. O ganho está no prazo, na qualidade e no seu tempo livre.`;
   };
-  val.addEventListener('input', () => {
-    const n = Number(val.value.replace(/\D/g,'')) || 0;
-    val.value = n ? n.toLocaleString('pt-BR') : '';
-    rng.value = Math.min(Math.max(n, 100000), 3000000);
-    calc();
-  });
+  const fmt = el => { const n = num(el); el.value = n ? n.toLocaleString('pt-BR') : ''; return n; };
+  val.addEventListener('input', () => { rng.value = Math.min(Math.max(fmt(val), 100000), 3000000); calc(); });
+  alu.addEventListener('input', () => { fmt(alu); calc(); });
   rng.addEventListener('input', () => { val.value = Number(rng.value).toLocaleString('pt-BR'); calc(); });
   document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
     k = Number(b.dataset.k);
@@ -506,6 +529,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     calc();
   }));
   calc();
+  if (matchMedia('(max-width:860px)').matches) document.querySelector('.prem').open = false;
 
   // portfólio
   const works = [['Reforma de apartamento','Bairro, área e prazo'],['Projeto + gestão','Previsto x real: prazo e orçamento'],['Gestão de obra','Bairro, área e prazo'],['Interiores','Bairro e área'],['Bastidores do canteiro','A arte do processo']];
@@ -521,7 +545,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const faqs = [
     ['Por que pagar gestão se já tenho arquiteto?','Porque desenhar e executar são trabalhos diferentes. O projeto diz o que fazer; a gestão garante que seja feito do jeito certo, no prazo e pelo preço combinado. Sem gestão, quem coordena empreiteiro, fornecedor e compras é você, nas horas vagas. Uma em cada três reformas estoura o orçamento, e o honorário de gestão costuma ser menor que esse estouro.'],
     ['Posso contratar só o projeto?','Pode. Também faço só a gestão, para quem já tem projeto. Mas o pacote Projeto + Gestão é o que eu recomendo: quem desenha e acompanha a obra resolve na hora o que, separado, vira discussão.'],
-    ['Quanto custa?','Depende do tamanho e da complexidade. Como referência de mercado, gestão de obra fica em torno de 3 a 4% do valor da obra. Na primeira conversa eu passo uma estimativa, e a proposta vem com escopo, entregas e forma de pagamento claros. CONFIRMAR modelo de cobrança'],
+    ['Quanto custa?','Depende do tamanho e da complexidade. A gestão de obra fica em torno de 10% do valor da obra, e a calculadora acima mostra por que ela costuma se pagar. Na primeira conversa eu passo uma estimativa, e a proposta vem com escopo, entregas e forma de pagamento claros.'],
     ['Você recebe comissão de fornecedores?','Não. Eu trabalho para você. Todas as cotações são abertas e você vê o preço de cada item. CONFIRMAR'],
     ['Preciso estar na obra?','Não. Você recebe o relatório toda sexta e só é chamado para decisões que são suas. A maioria dos meus clientes trabalha fora o dia inteiro.'],
     ['Atende fora do Rio?','O foco é a cidade do Rio de Janeiro. Para projetos de interiores, dá para conversar sobre outros lugares. CONFIRMAR'],
